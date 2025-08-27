@@ -1,0 +1,61 @@
+local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+local adminGui = playerGui:WaitForChild("AdminGui")
+
+
+local toggleGui = Instance.new("ScreenGui")
+toggleGui.Parent = playerGui
+toggleGui.Name = "ToggleGui"
+toggleGui.ResetOnSpawn = false -- Сохраняет GUI при смерти
+
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 200, 0, 50)
+frame.Position = UDim2.new(1, -210, 0, 10)
+frame.BackgroundTransparency = 1
+frame.Parent = toggleGui
+
+
+local toggleButton = Instance.new("TextButton")
+toggleButton.Size = UDim2.new(0, 180, 0, 40)
+toggleButton.Position = UDim2.new(0, 10, 0, 5)
+toggleButton.BackgroundColor3 = Color3.fromRGB(30, 144, 255)
+toggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+toggleButton.Font = Enum.Font.SourceSansBold
+toggleButton.TextSize = 16
+toggleButton.Text = "Toggle Admin GUI"
+toggleButton.BorderSizePixel = 0
+toggleButton.Parent = frame
+
+
+local uicorner = Instance.new("UICorner")
+uicorner.CornerRadius = UDim.new(0, 8)
+uicorner.Parent = toggleButton
+
+
+toggleButton.MouseButton1Click:Connect(function()
+    game:GetService("TweenService"):Create(toggleButton, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(0, 191, 255)}):Play()
+    wait(0.1)
+    game:GetService("TweenService"):Create(toggleButton, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(30, 144, 255)}):Play()
+    local isVisible = not (adminGui.Enabled or (adminGui:FindFirstAncestorOfClass("ScreenGui") and adminGui:FindFirstAncestorOfClass("ScreenGui").Enabled))
+    if adminGui:IsA("ScreenGui") then
+        adminGui.Enabled = isVisible
+    else
+        local screenGui = adminGui:FindFirstAncestorOfClass("ScreenGui")
+        if screenGui then
+            screenGui.Enabled = isVisible
+        end
+    end
+end)
+toggleButton.MouseEnter:Connect(function()
+    game:GetService("TweenService"):Create(toggleButton, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(0, 191, 255)}):Play()
+end)
+toggleButton.MouseLeave:Connect(function()
+    game:GetService("TweenService"):Create(toggleButton, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(30, 144, 255)}):Play()
+end)
+
+
+player.CharacterAdded:Connect(function()
+    wait(1) -- Ждем, чтобы PlayerGui обновился
+    adminGui = playerGui:WaitForChild("AdminGui")
+end)
